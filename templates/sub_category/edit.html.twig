@@ -1,17 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit SubCategory{% endblock %}
+{% block title %}Modifier une sous-catégorie{% endblock %}
 
 {% block body %}
-    <div class="container">
-
-    
-    <h1>Modifier une sous catégorie</h1>
-
-    {{ include('sub_category/_form.html.twig', {'button_label': 'Modifier'}) }}
-
-    <a href="{{ path('app_sub_category_index') }}">back to list</a>
-
-    {{ include('sub_category/_delete_form.html.twig') }}
+<main class="admin-resource">
+    <div class="container admin-resource__narrow">
+        <header class="admin-resource__header">
+            <div>
+                <p class="admin-resource__eyebrow">Organisation</p>
+                <h1>Modifier une sous-catégorie</h1>
+                <p class="admin-resource__intro">Mettez à jour le nom ou la catégorie associée.</p>
+            </div>
+        </header>
+        <section class="admin-resource__form-panel">
+            {{ include('sub_category/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+            <div class="admin-resource__form-footer">
+                <a class="admin-resource__back-link" href="{{ path('app_sub_category_index') }}">Retour aux sous-catégories</a>
+                {{ include('sub_category/_delete_form.html.twig') }}
+            </div>
+        </section>
     </div>
+</main>
 {% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter du stock{% endblock %}
+
+{% block body %}
+    <main class="admin-resource">
+        <div class="container admin-resource__narrow">
+            <header class="admin-resource__header">
+                <div>
+                    <p class="admin-resource__eyebrow">Stock</p>
+                    <h1>Ajouter du stock</h1>
+                    <p class="admin-resource__intro">Produit : {{ product.name }}</p>
+                </div>
+            </header>
+        {%  include 'layouts/_flash_message.html.twig' %}
+            <section class="admin-resource__form-panel">
+                {{ form_start(form, {'attr': {'class': 'admin-resource__form'}}) }}
+                    {{ form_row(form.qte, {'attr': {'class': 'form-control'}}) }}
+                    <button type="submit" class="btn btn-primary">Ajouter au stock</button>
+                {{ form_end(form) }}
+                <a class="admin-resource__back-link" href="{{ path('app_product_index') }}">Retour aux produits</a>
+            </section>
+        </div>
+    </main>
+{% endblock %}

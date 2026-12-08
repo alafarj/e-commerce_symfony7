@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .product-detail-image {
+        width: 100%;
+        height: 400px;
+        object-fit: contain;
+        background-color: #f8f9fa;
+    }
+
+    @media (max-width: 768px) {
+        .product-detail-image {
+            height: 300px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+
+    <div class="card mb-12" style="margin-top: 70px">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="{{ asset('uploads/images/' ~ product.image) }}" class="product-detail-image" alt="{{ product.name }}">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h1 class="card-title text-success">{{ product.name }}</h1>
+                    <p class="card-text">{{ product.description }}</p>
+                    <h3>{{ product.price | number_format(2, ',', ' ') }} DT</h3>
+                    {{ include('home/_add_to_cart_form.html.twig', {product: product}) }}
+                    
+                </div>
+            </div>
+        </div>
+  </div>
+  <br>
+  <h2>Derniers produits ajoutés</h2>
+
+  <div class="row">
+        {% for product in products %}
+        <div class="col-md-3 mt-4">
+            <section class="card" style="max-width: 320px">
+                <img src="{{asset('uploads/images/' ~ product.image)}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <a class="product-card__title-link text-success text-decoration-none" href="{{ path('app_home_product_show', {'id': product.id}) }}">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                    </a>
+                    <p class="card-text">{{ product.description | slice(0, 50) }}...</p>
+                    <h3>{{ product.price | number_format(2, ',', ' ') }} DT</h3>
+                    {{ include('home/_add_to_cart_form.html.twig', {product: product}) }}
+                </div>
+
+        </section>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

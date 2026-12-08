@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un produit{% endblock %}
+
+{% block body %}
+<main class="admin-resource">
+    <div class="container admin-resource__narrow">
+        <header class="admin-resource__header">
+            <div>
+                <p class="admin-resource__eyebrow">Catalogue</p>
+                <h1>Modifier un produit</h1>
+                <p class="admin-resource__intro">Mettez à jour les informations de ce produit.</p>
+            </div>
+        </header>
+        <section class="admin-resource__form-panel">
+            {{ include('product/_form.html.twig', {'button_label': 'Modifier'}) }}
+            <div class="admin-resource__form-footer">
+                <a class="admin-resource__back-link" href="{{ path('app_product_index') }}">Retour aux produits</a>
+                {{ include('product/_delete_form.html.twig') }}
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

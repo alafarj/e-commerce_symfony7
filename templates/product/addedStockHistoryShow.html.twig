@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% block title %}Historique du stock{% endblock %}
+
+{% block body %}
+<main class="admin-resource">
+    <div class="container">
+        <header class="admin-resource__header">
+            <div>
+                <p class="admin-resource__eyebrow">Stock</p>
+                <h1>Historique des ajouts</h1>
+                <p class="admin-resource__intro">Produit : {{ product.name }}</p>
+            </div>
+            <a class="btn btn-outline-secondary" href="{{ path('app_product_show', {'id': product.id}) }}">Retour au produit</a>
+        </header>
+        <div class="admin-resource__table-wrap">
+            <table class="table admin-resource__table">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Quantité</th>
+                        <th scope="col">Date d’ajout</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for productAdded in productsAdded %}
+                        <tr>
+                            <td><span class="admin-resource__id">{{ productAdded.id }}</span></td>
+                            <td class="admin-resource__primary">{{ productAdded.qte }}</td>
+                            <td>{{ productAdded.createdAt|date('d-m-Y H:i:s') }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="3" class="admin-resource__empty">Aucun ajout de stock enregistré.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+{% endblock %}

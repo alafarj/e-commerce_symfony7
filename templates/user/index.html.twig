@@ -1,58 +1,73 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Utilisateurs{% endblock %}
+{% block title %}Utilisateurs | Administration{% endblock %}
 
 {% block body %}
-<div class="container">
+<main class="admin-users">
+    <div class="container admin-users__container">
+        <header class="admin-users__header">
+            <div>
+                <p class="admin-users__eyebrow">Administration</p>
+                <h1>Utilisateurs</h1>
+                <p class="admin-users__intro">Gérez les comptes et les accès de votre boutique.</p>
+            </div>
+            <p class="admin-users__count">
+                <span class="admin-users__count-value">{{ users|length }}</span>
+                {{ users|length == 1 ? 'utilisateur' : 'utilisateurs' }}
+            </p>
+        </header>
 
-    <h1>Utilisateurs</h1> <br> <br> <br>
+        {% include 'layouts/_flash_message.html.twig' %}
 
-    {% include 'layouts/_flash_message.html.twig' %}
-    <table class="table">
-        <tr>
-            <th>id</th>
-            <th>email</th>
-            <th>nom</th>
-            <th>Prénom</th>
-            <th>role</th>
-            <th>action</th>
-        </tr>
-        {% for user in users %}
-            <tr>
-                <td>{{ user.id }}</td>
-                <td>{{ user.email }}</td>
-                <td>{{ user.firstName }}</td>
-                <td>{{ user.lastName }}</td>
-                <td>{{ user.id }}</td>
-                <td>
-                    {% if ('ROLE_ADMIN') in user.roles %}
-                        <span class="text-primary">Administrateur</span>
-                    {% elseif ('ROLE_EDITOR') in user.roles %}
-                        <span class="text-success">Editeur</span>
+        <div class="admin-users__table-wrap">
+            <table class="table admin-users__table">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Prénom</th>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Rôle</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td><span class="admin-users__id">{{ user.id }}</span></td>
+                            <td class="admin-users__email">{{ user.email }}</td>
+                            <td>{{ user.firstName }}</td>
+                            <td>{{ user.lastName }}</td>
+                            <td>
+                                {% if 'ROLE_ADMIN' in user.roles %}
+                                    <span class="admin-users__role admin-users__role--admin">Administrateur</span>
+                                {% elseif 'ROLE_EDITOR' in user.roles %}
+                                    <span class="admin-users__role admin-users__role--editor">Éditeur</span>
+                                {% else %}
+                                    <span class="admin-users__role admin-users__role--customer">Client</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="admin-users__actions">
+                                    {% if ('ROLE_ADMIN' in user.roles) == false %}
+                                        {% if ('ROLE_EDITOR' in user.roles) == false %}
+                                            <a onclick="return confirm('Voulez-vous vraiment affecter le rôle éditeur à cet utilisateur ?')" class="btn btn-outline-primary" href="{{ path('app_user_to_editor', {'id': user.id}) }}">Ajouter comme éditeur</a>
+                                        {% else %}
+                                            <a onclick="return confirm('Voulez-vous vraiment retirer le rôle éditeur à cet utilisateur ?')" class="btn btn-danger" href="{{ path('app_user_remove_editor_role', {'id': user.id}) }}">Retirer le rôle éditeur</a>
+                                        {% endif %}
+                                        <a onclick="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?')" href="{{ path('app_user_remove', {'id': user.id}) }}" class="btn btn-danger">Supprimer</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
                     {% else %}
-                        <span class="text-secondary">Client</span>
-                    {% endif %}    
-                    
-                {#{% for role in user.roles %}
-                    {{ role }}
-                {% endfor %}</td>#}
-                <td>
-                    {% if ('ROLE_ADMIN' in user.roles) == false  %}
-                        {% if ('ROLE_EDITOR' in user.roles) == false %}
-                            <a onclick="return confirm('voulez-vous vraiment affecter le role éditeur à cette utilisateur ?')" class=" btn btn-outline-primary" href="{{path('app_user_to_editor',{'id':user.id})}}">Ajouter comme éditeur</a>
-                            {% else %}
-                             <a onclick="return confirm('voulez-vous vraiment retirer le role éditeur à cette utilisateur ?')" class=" btn btn-danger" href="{{path('app_user_remove_editor_role',{'id':user.id})}}">Retirer le role éditeur</a>   
-                        {% endif %}
-                        
-                         
-                         <a onclick="return confirm('voulez-vous vraiment supprimer cet utilisateur ?')" href="{{path('app_user_remove',{'id':user.id}) }}" class="btn btn-danger">Supprimer</a>
-                    {% endif %}
-                    
-                   
-                </td>
-            </tr>
-            
-        {% endfor %}
-    </table>
-</div>
+                        <tr>
+                            <td colspan="6" class="admin-users__empty">Aucun utilisateur à afficher.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
 {% endblock %}

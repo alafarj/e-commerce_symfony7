@@ -1,14 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New SubCategory{% endblock %}
+{% block title %}Créer une sous-catégorie{% endblock %}
 
 {% block body %}
-    <div class="container text-start mt-4"> <br> <br>
-        <h1 class="mb-4">Créer une sous catégorie</h1> <br> <br>
-
-
-        {{ include('sub_category/_form.html.twig') }}
-
-        <a href="{{ path('app_sub_category_index') }}">back to list</a>
+<main class="admin-resource">
+    <div class="container admin-resource__narrow">
+        <header class="admin-resource__header">
+            <div>
+                <p class="admin-resource__eyebrow">Organisation</p>
+                <h1>Créer une sous-catégorie</h1>
+                <p class="admin-resource__intro">Rattachez une sous-catégorie à une catégorie existante.</p>
+            </div>
+        </header>
+        <section class="admin-resource__form-panel">
+            {{ include('sub_category/_form.html.twig', {'button_label': 'Créer la sous-catégorie'}) }}
+            <a class="admin-resource__back-link" href="{{ path('app_sub_category_index') }}">Retour aux sous-catégories</a>
+        </section>
     </div>
+ </main>
 {% endblock %}

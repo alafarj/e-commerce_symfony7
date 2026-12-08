@@ -1,13 +1,23 @@
 {% extends 'base.html.twig' %}
+{% block title %}Modifier une catégorie{% endblock %}
+
 {% block body %}
-<div class="container">
-    <div class="form">
-       <br> <h2>Modifier une categorie</h2> <br> <br>
-        {{ form_start(form) }}
-            {{ form_row(form.name,{'attr':{'class':'form form-control'}}) }}
-        <br>
-        <input type="submit" value="Modifier" class="btn btn-primary">
-        {{ form_end(form) }}
+<main class="admin-resource">
+    <div class="container admin-resource__narrow">
+        <header class="admin-resource__header">
+            <div>
+                <p class="admin-resource__eyebrow">Organisation</p>
+                <h1>Modifier une catégorie</h1>
+                <p class="admin-resource__intro">Mettez à jour le nom de cette catégorie.</p>
+            </div>
+        </header>
+        <section class="admin-resource__form-panel">
+            {{ form_start(form, {'attr': {'class': 'admin-resource__form'}}) }}
+                {{ form_row(form.name, {'attr': {'class': 'form-control'}}) }}
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            {{ form_end(form) }}
+            <a class="admin-resource__back-link" href="{{ path('app_category') }}">Retour aux catégories</a>
+        </section>
     </div>
-</div>
+</main>
 {% endblock %}

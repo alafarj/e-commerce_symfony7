@@ -13,16 +13,15 @@
 
             {{ form_start(registrationForm) }}
                 {{ form_widget(registrationForm.email, {'attr': {'class': 'form form-control', 'placeholder': 'email'}}) }}
-            <br>
                 {{ form_widget(registrationForm.firstName, {'attr': {'class': 'form form-control', 'placeholder': 'First name'}}) }}
-            <br>
                 {{ form_widget(registrationForm.lastName, {'attr': {'class': 'form form-control', 'placeholder': 'Last name'}}) }}
-            <br>
                 {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form form-control', 'placeholder': 'Password'}}) }}
-            <br>
-                {{ form_row(registrationForm.agreeTerms) }}
-            <br>
-                <button type="submit"  class="btn btn-block btn-primary">Register</button>
+                {{ form_row(registrationForm.agreeTerms, {
+                    'row_attr': {'class': 'form-check'},
+                    'label_attr': {'class': 'form-check-label'},
+                    'attr': {'class': 'form-check-input'}
+                }) }}
+                <button type="submit" class="btn btn-primary">Register</button>
             {{ form_end(registrationForm) }}
     </div>
     </div>

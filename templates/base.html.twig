@@ -5,6 +5,7 @@
         <title>{% block title %}Welcome!{% endblock %}</title>
         
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {% block stylesheets %}
@@ -25,6 +26,81 @@
         {% block nav %}
         {% include 'layouts/nav.html.twig' %}
         {% endblock %}
+        <div class="container mt-2">
+            <div id="cartActionFeedback" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+        </div>
         {% block body %}{% endblock %}
+        {% include 'layouts/_cart_added_modal.html.twig' %}
+        {% include 'layouts/_login_required_modal.html.twig' %}
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const modalElement = document.getElementById('cartAddedModal');
+                const initialMessage = document.getElementById('cartAddedMessage');
+
+                if (modalElement && initialMessage && initialMessage.textContent.trim()) {
+                    window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
+                }
+            });
+
+            document.addEventListener('submit', async (event) => {
+                const form = event.target;
+                if (!(form instanceof HTMLFormElement) || !form.classList.contains('js-add-to-cart-form')) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                const button = form.querySelector('button[type="submit"]');
+                const feedback = document.getElementById('cartActionFeedback');
+                if (feedback) {
+                    feedback.textContent = '';
+                    feedback.classList.add('d-none');
+                }
+                if (button) {
+                    button.disabled = true;
+                }
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                    });
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        showCartFeedback(result.message || 'Le produit n’a pas pu être ajouté au panier.');
+                        return;
+                    }
+
+                    const modalElement = document.getElementById('cartAddedModal');
+                    const messageElement = document.getElementById('cartAddedMessage');
+                    if (!modalElement || !messageElement) {
+                        throw new Error('La fenêtre de confirmation du panier est introuvable.');
+                    }
+
+                    messageElement.textContent = result.message;
+                    window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
+                } catch (error) {
+                    console.error('Échec de l’ajout au panier.', error);
+                    showCartFeedback('Une erreur est survenue pendant l’ajout au panier. Réessayez.');
+                } finally {
+                    if (button) {
+                        button.disabled = false;
+                    }
+                }
+            });
+
+            function showCartFeedback(message) {
+                const feedback = document.getElementById('cartActionFeedback');
+                if (feedback) {
+                    feedback.textContent = message;
+                    feedback.classList.remove('d-none');
+                }
+            }
+        </script>
     </body>
 </html>

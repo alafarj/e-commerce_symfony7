@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un produit{% endblock %}
+
+{% block body %}
+<main class="admin-resource">
+    <div class="container admin-resource__narrow">
+        <header class="admin-resource__header">
+            <div>
+                <p class="admin-resource__eyebrow">Catalogue</p>
+                <h1>Créer un produit</h1>
+                <p class="admin-resource__intro">Ajoutez un nouvel article à votre catalogue.</p>
+            </div>
+        </header>
+        <section class="admin-resource__form-panel">
+            {{ include('product/_form.html.twig', {'button_label': 'Ajouter'}) }}
+            <a class="admin-resource__back-link" href="{{ path('app_product_index') }}">Retour aux produits</a>
+        </section>
+    </div>
+</main>
+{% endblock %}

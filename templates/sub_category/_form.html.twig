@@ -1,7 +1,5 @@
-{{ form_start(form) }}
-    <label for="">Nom de la sous catégories</label>
-    {{ form_widget(form.name,{attr:{'class':'form form-control'}}) }}
-    <label for="">catégories</label>
-     {{ form_widget(form.category,{attr:{'class':'form form-control'}}) }} <br>
-    <button class="btn btn-outline-primary">{{ button_label|default('Save') }}</button>
+{{ form_start(form, {'attr': {'class': 'admin-resource__form'}}) }}
+    {{ form_row(form.name, {'label': 'Nom de la sous-catégorie', 'attr': {'class': 'form-control'}}) }}
+    {{ form_row(form.category, {'label': 'Catégorie', 'attr': {'class': 'form-select'}}) }}
+    <button type="submit" class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
 {{ form_end(form) }}

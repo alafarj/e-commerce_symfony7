@@ -1,40 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}SubCategory index{% endblock %}
+{% block title %}Sous-catégories{% endblock %}
 
 {% block body %}
-    <div class="container"> <br> <br>
+<main class="admin-resource">
+    <div class="container">
+        <header class="admin-resource__header">
+            <div>
+                <p class="admin-resource__eyebrow">Organisation</p>
+                <h1>Sous-catégories</h1>
+                <p class="admin-resource__intro">Classez les produits au sein de chaque catégorie.</p>
+            </div>
+            <a class="btn btn-success" href="{{ path('app_sub_category_new') }}">Créer une sous-catégorie</a>
+        </header>
 
-    <h1>Sous catégories</h1> <br><br>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>catégorie</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for sub_category in sub_categories %}
-            <tr>
-                <td>{{ sub_category.id }}</td>
-                <td>{{ sub_category.name }}</td>
-                <td>{{ sub_category.category.name }}</td> 
-                <td>
-                    <a class="btn btn-outline-primary" href="{{ path('app_sub_category_show', {'id': sub_category.id}) }}">show</a>
-                    <a  class="btn btn-danger" href="{{ path('app_sub_category_edit', {'id': sub_category.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="3">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a class="btn btn-outline-primary" href="{{ path('app_sub_category_new') }}">Create new</a>
+        <div class="admin-resource__table-wrap">
+            <table class="table admin-resource__table">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Sous-catégorie</th>
+                        <th scope="col">Catégorie</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for sub_category in sub_categories %}
+                    <tr>
+                        <td><span class="admin-resource__id">{{ sub_category.id }}</span></td>
+                        <td class="admin-resource__primary">{{ sub_category.name }}</td>
+                        <td>{{ sub_category.category.name }}</td>
+                        <td>
+                            <div class="admin-resource__actions">
+                                <a class="btn btn-sm btn-outline-primary" href="{{ path('app_sub_category_show', {'id': sub_category.id}) }}">Voir</a>
+                                <a class="btn btn-sm btn-outline-success" href="{{ path('app_sub_category_edit', {'id': sub_category.id}) }}">Modifier</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="admin-resource__empty">Aucune sous-catégorie à afficher.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
+</main>
 {% endblock %}

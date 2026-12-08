@@ -1,0 +1,20 @@
+{% set cart_added_messages = app.flashes('cart_added') %}
+<div class="modal fade" id="cartAddedModal" tabindex="-1" aria-labelledby="cartAddedModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="cartAddedModalLabel">Produit ajouté au panier</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body" id="cartAddedMessage">
+                {% for message in cart_added_messages %}
+                    <p class="mb-0">{{ message }}</p>
+                {% endfor %}
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-success" href="{{ path('app_cart_index') }}">Voir le panier</a>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Continuer mes achats</button>
+            </div>
+        </div>
+    </div>
+</div>

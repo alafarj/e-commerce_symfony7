@@ -1,0 +1,17 @@
+{% if total_pages > 1 %}
+<nav aria-label="Pagination des produits">
+    <ul class="pagination justify-content-center mt-4">
+        <li class="page-item {{ current_page == 1 ? 'disabled' : '' }}">
+            <a class="page-link" href="{{ path(route_name, route_parameters|merge({'page': current_page - 1})) }}" aria-label="Page précédente">Précédent</a>
+        </li>
+        {% for page_number in 1..total_pages %}
+            <li class="page-item {{ page_number == current_page ? 'active' : '' }}">
+                <a class="page-link" href="{{ path(route_name, route_parameters|merge({'page': page_number})) }}" {% if page_number == current_page %}aria-current="page"{% endif %}>{{ page_number }}</a>
+            </li>
+        {% endfor %}
+        <li class="page-item {{ current_page == total_pages ? 'disabled' : '' }}">
+            <a class="page-link" href="{{ path(route_name, route_parameters|merge({'page': current_page + 1})) }}" aria-label="Page suivante">Suivant</a>
+        </li>
+    </ul>
+</nav>
+{% endif %}

@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche de produits{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Résultats de recherche</h1>
+
+    {% if searchTerm is empty %}
+        <p>Saisissez le nom ou la description d’un produit à rechercher.</p>
+    {% elseif products is empty %}
+        <p>Aucun produit trouvé pour « {{ searchTerm }} ».</p>
+    {% else %}
+        <p>Résultats pour « {{ searchTerm }} »</p>
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-3 mt-4">
+                    <section class="card" style="max-width: 320px">
+                        <img src="{{ asset('uploads/images/' ~ product.image) }}" class="card-img-top" alt="{{ product.name }}">
+                        <div class="card-body">
+                            <a class="product-card__title-link text-success text-decoration-none" href="{{ path('app_home_product_show', {'id': product.id}) }}">
+                                <h5 class="card-title">{{ product.name }}</h5>
+                            </a>
+                            <p class="card-text">{{ product.description|slice(0, 60) }}...</p>
+                            <h3>{{ product.price|number_format(2, ',', ' ') }} DT</h3>
+                            {{ include('home/_add_to_cart_form.html.twig', {product: product}) }}
+                        </div>
+                    </section>
+                </div>
+            {% endfor %}
+        </div>
+
+        {{ include('home/_pagination.html.twig', {
+            route_name: 'app_product_search',
+            route_parameters: {'q': searchTerm},
+            current_page: currentPage,
+            total_pages: totalPages
+        }) }}
+    {% endif %}
+</div>
+{% endblock %}

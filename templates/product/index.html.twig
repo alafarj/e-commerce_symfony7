@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits{% endblock %}
+
+{% block body %}
+    <main class="admin-resource">
+        <div class="container">
+            <header class="admin-resource__header">
+                <div>
+                    <p class="admin-resource__eyebrow">Catalogue</p>
+                    <h1>Produits</h1>
+                    <p class="admin-resource__intro">Gérez les produits et les stocks de votre boutique.</p>
+                </div>
+                <a class="btn btn-success" href="{{ path('app_product_new') }}">Créer un produit</a>
+            </header>
+        {% include 'layouts/_flash_message.html.twig' %}
+            <div class="admin-resource__table-wrap">
+                <table class="table admin-resource__table">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Produit</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Prix</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td><span class="admin-resource__id">{{ product.id }}</span></td>
+                            <td class="admin-resource__primary">{{ product.name }}</td>
+                            <td>{{ product.description|slice(0, 60) }}...</td>
+                            <td class="admin-resource__price">{{ product.price }} DT</td>
+                            <td>
+                                {% if product.stock > 0 %}
+                                    <span class="admin-resource__status admin-resource__status--available">{{ product.stock }}</span>
+                                {% else %}
+                                    <span class="admin-resource__status admin-resource__status--empty">Épuisé</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="admin-resource__actions">
+                                    <a class="btn btn-sm btn-outline-primary" href="{{ path('app_product_show', {'id': product.id}) }}">Voir</a>
+                                    <a class="btn btn-sm btn-outline-success" href="{{ path('app_product_edit', {'id': product.id}) }}">Modifier</a>
+                                    <a class="btn btn-sm btn-outline-info" href="{{ path('app_product_stock_add', {'id': product.id}) }}">Ajouter du stock</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="admin-resource__empty">Aucun produit à afficher.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+{% endblock %}

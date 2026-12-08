@@ -1,0 +1,17 @@
+<div class="modal fade" id="loginRequiredModal" tabindex="-1" aria-labelledby="loginRequiredModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="loginRequiredModalLabel">Connectez-vous pour continuer</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">
+                Vous devez être connecté pour ajouter un produit au panier.
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-outline-success" href="{{ path('app_login') }}">Se connecter</a>
+                <a class="btn btn-success" href="{{ path('app_register') }}">S’inscrire</a>
+            </div>
+        </div>
+    </div>
+</div>
